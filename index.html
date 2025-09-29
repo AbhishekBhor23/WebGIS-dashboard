@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Map My Water</title>
+  <link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <script src='https://unpkg.com/@turf/turf@6/turf.min.js'></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="map" tabindex="-1"></div>
+
+<div class="bottom-left-controls">
+  <div class="search-filter-container">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="searchContent">Search by Well No.</button>
+      <button class="tab-btn" data-tab="filterContent">Filter by Location</button>
+    </div>
+    <div class="tab-content">
+      <div id="searchContent" class="tab-pane active">
+        <form id="wellSearchForm" class="well-search-form">
+          <input type="text" id="wellSearchInput" placeholder="Enter Well No. and press Enter">
+          <button type="submit" aria-label="Search"><i class="fa fa-search"></i></button>
+        </form>
+      </div>
+      <div id="filterContent" class="tab-pane">
+        <div class="filter-grid">
+          <div class="filter-item"><label for="stateFilter">State</label><select id="stateFilter"><option value="">Select State</option></select></div>
+          <div class="filter-item"><label for="districtFilter">District</label><select id="districtFilter" disabled><option value="">Select District</option></select></div>
+          <div class="filter-item"><label for="blockFilter">Block</label><select id="blockFilter" disabled><option value="">Select Block</option></select></div>
+          <div class="filter-item"><label for="wellFilter">Well No.</label><select id="wellFilter" disabled><option value="">Select Well</option></select></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-right-controls">
+  <div id="homeBtn" class="control-btn" title="Go Home"><i class="fa fa-home"></i></div>
+  <div id="zoomInBtn" class="control-btn" title="Zoom In"><i class="fa fa-plus"></i></div>
+  <div id="zoomOutBtn" class="control-btn" title="Zoom Out"><i class="fa fa-minus"></i></div>
+  <div id="locateBtn" class="control-btn" title="Locate Me"><i class="fa fa-crosshairs"></i></div>
+  <div id="fullscreenBtn" class="control-btn" title="Fullscreen"><i class="fa fa-expand"></i></div>
+</div>
+
+<div id="wellBottomSheet" class="well-bottom-sheet" aria-hidden="true">
+    <div class="bottom-sheet-grabber"></div>
+    <div class="bottom-sheet-content">
+        <div class="well-header"><h3 id="bottomSheetWellNo">Well Information</h3></div>
+        <p id="bottomSheetLocation" class="well-location">Click a well or use the filters.</p>
+        <div class="data-card">
+            <p class="data-label">MOST RECENT WATER LEVEL (DWLR)</p>
+            <p class="water-level"><span id="bottomSheetWaterLevel">--.--</span> m</p>
+            <div id="bottomSheetTrend" class="trend-indicator"><span>Select a well to see live data</span></div>
+            <p id="bottomSheetTimestamp" class="data-timestamp"></p>
+        </div>
+        <button id="viewFullHistoryBtn" class="full-history-btn">View Full History & Analysis</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
